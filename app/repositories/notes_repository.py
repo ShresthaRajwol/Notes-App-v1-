@@ -1,0 +1,21 @@
+import json
+from pathlib import Path
+
+DATA_FILE=Path(__file__).resolve().parents[2]/"data"/"notes.json"
+
+def get_all_notes():
+
+    if not DATA_FILE.exists():
+        return []
+
+    with open(DATA_FILE,"r",encoding="utf-8") as file:
+        notes = json.load(file)
+
+    return notes
+
+def save_all_notes(notes):
+
+    DATA_FILE.parent.mkdir(parents=True,exist_ok=True)
+
+    with open (DATA_FILE,"w",encoding="utf-8") as file:
+        json.dump(notes,file,indent=4)
