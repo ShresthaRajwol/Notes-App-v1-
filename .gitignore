@@ -1,13 +1,31 @@
-# Python virtual environment
+# ==============================
+# Python Virtual Environments
+# ==============================
 env/
 
-# Python cache
+
+# ==============================
+# Python Cache Files
+# ==============================
 __pycache__/
 *.py[cod]
 
-# Practice files
-jsonfile.py
+# ==============================
+# Environment Variables & Secrets
+# ==============================
+.env
+.env.*
+!.env.example
+
+# ==============================
+# JSON Practice Files
+# ==============================
 jsonfile1.json
+
+# ==============================
+# Python Practice Files
+# ==============================
+jsonfile.py
 json_practice.py
 repo_test.py
 service_test.py

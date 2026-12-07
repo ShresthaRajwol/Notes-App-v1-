@@ -19,3 +19,12 @@ def save_all_notes(notes):
 
     with open (DATA_FILE,"w",encoding="utf-8") as file:
         json.dump(notes,file,indent=4)
+
+def get_note_by_id(note_id:int):
+    notes=get_all_notes()
+
+    for note in notes:
+        if note["id"]==note_id:
+            return note
+
+    return None

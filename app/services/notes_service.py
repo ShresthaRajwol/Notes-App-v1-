@@ -1,6 +1,7 @@
 from app.repositories.notes_repository import(
     get_all_notes,
-    save_all_notes
+    save_all_notes,
+    get_note_by_id
 )
 
 def create_note(note_data:dict)->dict:
@@ -25,3 +26,6 @@ def create_note(note_data:dict)->dict:
 
 def get_notes() -> list[dict]:
     return get_all_notes()
+
+def get_note(note_id: int):
+    return get_note_by_id(note_id)

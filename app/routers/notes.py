@@ -1,6 +1,14 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException, Depends
+
 from app.schemas import NoteCreate, NoteResponse
-from app.services.notes_service import create_note,get_notes
+
+from app.services.notes_service import (
+    create_note,
+    get_notes,
+    get_note
+)
+
+from app.auth import get_current_user
 
 router = APIRouter(
     prefix="/notes",
@@ -8,14 +16,29 @@ router = APIRouter(
 )
 
 @router.post("/",response_model=NoteResponse,status_code=201)
-def create_new_note(note:NoteCreate):
+def create_new_note(note:NoteCreate,
+                    current_user: dict = Depends(get_current_user)
+                    ):
     created_note = create_note(note.model_dump())
 
     return created_note
 
 @router.get("/",response_model=list[NoteResponse])
-def read_notes():
+def read_notes(current_user: dict = Depends(get_current_user)):
 
     notes = get_notes()
 
     return notes
+
+@router.get("/{note_id}",response_model=NoteResponse)
+def read_note(note_id:int,
+              current_user: dict = Depends(get_current_user)
+              ):
+    note=get_note(note_id)
+
+    if note is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Note not found"
+        )
+    return note
