@@ -19,14 +19,16 @@ router = APIRouter(
 def create_new_note(note:NoteCreate,
                     current_user: dict = Depends(get_current_user)
                     ):
-    created_note = create_note(note.model_dump())
+    # created_note = create_note(note.model_dump())
+      owner=current_user["username"]
+      created_note= create_note(note.model_dump(), owner)
 
-    return created_note
+      return created_note
 
 @router.get("/",response_model=list[NoteResponse])
 def read_notes(current_user: dict = Depends(get_current_user)):
 
-    notes = get_notes()
+    notes = get_notes(current_user["username"])
 
     return notes
 
@@ -34,7 +36,8 @@ def read_notes(current_user: dict = Depends(get_current_user)):
 def read_note(note_id:int,
               current_user: dict = Depends(get_current_user)
               ):
-    note=get_note(note_id)
+    owner=current_user["username"]
+    note=get_note(note_id,owner)
 
     if note is None:
         raise HTTPException(

@@ -25,22 +25,40 @@ def create_access_token(data:dict):
         )
     return encoded_jwt
 
+
 def get_current_user(
         credentials: HTTPAuthorizationCredentials | None = Depends(bearer_scheme)
 ):
     if credentials is None:
-        raise HTTPException (
+        raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Authentication required",
-            headers={"WWW-Authenticate":"Bearer"}
+            headers={"WWW-Authenticate": "Bearer"}
         )
 
     token = credentials.credentials
 
-    if token != "my-secret-token":
+    try:
+        payload = jwt.decode(
+            token,
+            SECRET_KEY,
+            algorithms=[ALGORITHM]
+        )
+
+    except jwt.InvalidTokenError:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Invalid authentication token",
-            headers={"WWW-Authenticate":"Bearer"}
+            detail="Invalid or expired token",
+            headers={"WWW-Authenticate": "Bearer"}
         )
-    return {"username":"test_user"}
+
+    username = payload.get("sub")
+
+    if username is None:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid token payload",
+            headers={"WWW-Authenticate": "Bearer"}
+        )
+
+    return {"username": username}
