@@ -1,8 +1,8 @@
 [
     {
         "id": 3,
-        "title": "User C First Note",
-        "content": "This note belongs to user_c",
+        "title": "updated_string",
+        "content": "PUT string",
         "owner": "user_c"
     },
     {

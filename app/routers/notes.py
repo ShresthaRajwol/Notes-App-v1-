@@ -62,3 +62,21 @@ def delete_note(note_id:int,
           )
      return None 
 
+@router.put("/{note_id}", response_model=NoteResponse)
+def update_note(note_id:int,
+                note:NoteUpdate,
+                current_user:dict=Depends(get_current_user)):
+     owner = current_user["username"]
+     updated_note=update_note_service(note_id,note.model_dump(),owner)
+
+     if not updated_note:
+          raise HTTPException(
+               status_code=404,
+               detail="Note not found"
+          )
+     return updated_note
+     
+    
+
+
+
