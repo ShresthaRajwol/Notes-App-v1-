@@ -1,11 +1,13 @@
 from fastapi import APIRouter, HTTPException, Depends
 
-from app.schemas import NoteCreate, NoteResponse
+from app.schemas import NoteCreate, NoteResponse,NoteUpdate
 
 from app.services.notes_service import (
     create_note,
     get_notes,
-    get_note
+    get_note,
+    delete_note as delete_note_service,
+    update_note as update_note_service
 )
 
 from app.auth import get_current_user
@@ -45,3 +47,18 @@ def read_note(note_id:int,
             detail="Note not found"
         )
     return note
+
+@router.delete("/{note_id}",status_code=204)
+def delete_note(note_id:int,
+                current_user:dict=Depends(get_current_user)
+                ):
+     owner=current_user["username"]
+     deleted=delete_note_service(note_id,owner)
+
+     if not deleted:
+          raise HTTPException(
+               status_code=404,
+               detail="Note not found"
+          )
+     return None 
+

@@ -1,7 +1,9 @@
 from app.repositories.notes_repository import(
     get_all_notes,
     save_all_notes,
-    get_note_by_id
+    get_note_by_id,
+    delete_note_by_id,
+    update_note_by_id
 )
 
 def create_note(note_data:dict,owner:str)->dict:
@@ -44,3 +46,28 @@ def get_note(note_id: int,owner:str):
         return None
     
     return note
+
+def delete_note(note_id:int,owner:str)->bool:
+    note=get_note_by_id(note_id)
+
+    if note is None:
+        return False
+
+    if note.get("owner")!=owner:
+        return False
+
+    return delete_note_by_id(note_id)
+
+
+def update_note(note_id: int, update_data: dict, owner: str):
+    note=get_note_by_id(note_id)
+
+    if note is None:
+        return None
+
+    if note.get("owner")!=owner:
+        return None
+
+    updated_note= update_note_by_id(note_id,update_data)
+
+    return updated_note

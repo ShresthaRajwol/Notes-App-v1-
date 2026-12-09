@@ -28,3 +28,33 @@ def get_note_by_id(note_id:int):
             return note
 
     return None
+
+def delete_note_by_id(note_id:int):
+    notes=get_all_notes()
+
+    updated_notes=[
+        note for note in notes
+        if note["id"]!=note_id
+    ]
+
+    if len(notes)==len(updated_notes):
+        return False
+
+    save_all_notes(updated_notes)
+
+    return True
+
+
+
+def update_note_by_id(note_id:int,update_data:dict):
+    notes=get_all_notes()
+
+    for note in notes:
+        if(note["id"]==note_id):
+           note.update(update_data)
+           save_all_notes(notes)
+           return note
+    return None
+
+
+    

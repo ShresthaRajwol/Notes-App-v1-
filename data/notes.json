@@ -1,17 +1,5 @@
 [
     {
-        "id": 1,
-        "title": "User A First Note",
-        "content": "This note belongs to user_a",
-        "owner": "user_a"
-    },
-    {
-        "id": 2,
-        "title": "User B First Note",
-        "content": "This note belongs to user_b",
-        "owner": "user_b"
-    },
-    {
         "id": 3,
         "title": "User C First Note",
         "content": "This note belongs to user_c",
@@ -19,8 +7,8 @@
     },
     {
         "id": 4,
-        "title": "User B Security Test",
-        "content": "Testing authenticated note ownership",
+        "title": "user a first note",
+        "content": "hello i am user_a",
         "owner": "user_b"
     }
 ]

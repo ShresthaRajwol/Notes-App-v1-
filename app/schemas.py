@@ -20,4 +20,16 @@ class NoteResponse(BaseModel):
     title:str
     content:str
     owner:str
-    
+
+class NoteUpdate(BaseModel):
+    model_config=ConfigDict(extra="forbid")
+
+    title:str=Field(
+        min_length=1,
+        max_length=100
+    )
+
+    content:str=Field(
+        min_length=1,
+        max_length=1000
+    )
