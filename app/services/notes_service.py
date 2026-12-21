@@ -27,14 +27,16 @@ def create_note(note_data:dict,owner:str)->dict:
 
     return new_note
 
-def get_notes(owner:str)->list[dict]:
+def get_notes(owner:str,
+              limit: int = 10,
+              skip: int = 0,)->list[dict]:
     notes=get_all_notes()
 
     user_notes=[
         note for note in notes
         if note.get("owner")==owner
     ]
-    return user_notes
+    return user_notes[skip:skip+limit]
 
 def get_note(note_id: int,owner:str):
     note=get_note_by_id(note_id)

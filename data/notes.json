@@ -1,14 +1,25 @@
 [
     {
+        "id": 1,
+        "title": "First Note",
+        "content": "Testing repository"
+    },
+    {
+        "id": 2,
+        "title": "Learning FastAPI",
+        "content": "Understanding service layer",
+        "owner": "user_a"
+    },
+    {
         "id": 3,
-        "title": "updated_string",
-        "content": "PUT string",
-        "owner": "user_c"
+        "title": "Learning FastAPI",
+        "content": "Understanding service layer",
+        "owner": "user_a"
     },
     {
         "id": 4,
-        "title": "user a first note",
-        "content": "hello i am user_a",
-        "owner": "user_b"
+        "title": "Learning FastAPI",
+        "content": "Testing with Pytest",
+        "owner": "user_a"
     }
 ]

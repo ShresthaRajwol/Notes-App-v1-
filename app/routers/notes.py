@@ -1,4 +1,4 @@
-from fastapi import APIRouter, HTTPException, Depends
+from fastapi import APIRouter, HTTPException, Depends,Query
 
 from app.schemas import NoteCreate, NoteResponse,NoteUpdate
 
@@ -28,9 +28,13 @@ def create_new_note(note:NoteCreate,
       return created_note
 
 @router.get("/",response_model=list[NoteResponse])
-def read_notes(current_user: dict = Depends(get_current_user)):
+def read_notes(limit: int = Query(default=10, ge=1, le=100),
+               skip: int = Query(default=0, ge=0),
+     current_user: dict = Depends(get_current_user)
+     ):
 
-    notes = get_notes(current_user["username"])
+    notes = get_notes(current_user["username"],limit,skip)
+    
 
     return notes
 
