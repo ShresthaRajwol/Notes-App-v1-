@@ -2,7 +2,8 @@
     {
         "id": 1,
         "title": "First Note",
-        "content": "Testing repository"
+        "content": "Testing repository",
+        "owner":"user_b"
     },
     {
         "id": 2,

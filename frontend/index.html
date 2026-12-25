@@ -1,0 +1,333 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Notes Manager - FastAPI Notes Application">
+
+    <title>Notes Manager</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header class="main-header">
+        <h1>Notes Manager</h1>
+        <p>Manage your personal notes securely</p>
+    </header>
+
+    <main id="html_elements">
+
+        <!-- ================================= -->
+        <!-- AUTHENTICATION -->
+        <!-- ================================= -->
+
+        <section id="jwt-auth" class="section-card">
+            <h2>Authentication</h2>
+
+            <form id="get-auth-jwt">
+
+                <label for="jwt-token">JWT Access Token</label>
+
+                <input
+                    type="password"
+                    id="jwt-token"
+                    name="jwt_token"
+                    placeholder="Paste your JWT access token"
+                    required
+                >
+
+                <button type="submit">Use Token</button>
+
+            </form>
+
+            <p id="auth-status" class="status-message" role="status">
+                Not authenticated
+            </p>
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- GET ALL NOTES -->
+        <!-- ================================= -->
+
+        <section id="get-notes-section" class="section-card">
+
+            <h2>Get All Notes</h2>
+
+            <form id="get-notes-form">
+
+                <div class="form-group">
+                    <label for="notes-limit">Limit</label>
+                    <input
+                        type="number"
+                        id="notes-limit"
+                        name="limit"
+                        min="1"
+                        max="100"
+                        value="10"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="notes-skip">Skip</label>
+                    <input
+                        type="number"
+                        id="notes-skip"
+                        name="skip"
+                        min="0"
+                        value="0"
+                    >
+                </div>
+
+                <button type="submit">Load My Notes</button>
+
+            </form>
+
+            <div id="notes-container" class="result-container">
+                <p>Your notes will appear here.</p>
+            </div>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- GET NOTE BY ID -->
+        <!-- ================================= -->
+
+        <section id="get-notes-byid" class="section-card">
+
+            <h2>Get Note by ID</h2>
+
+            <form id="get-note-by-id-form">
+
+                <div class="form-group">
+                    <label for="get-note-id">Note ID</label>
+                    <input
+                        type="number"
+                        id="get-note-id"
+                        name="note_id"
+                        min="1"
+                        placeholder="Enter note ID"
+                        required
+                    >
+                </div>
+
+                <button type="submit">Get Note</button>
+
+            </form>
+
+            <div id="single-note-container" class="result-container">
+                <p>Selected note will appear here.</p>
+            </div>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- CREATE NOTE - POST -->
+        <!-- ================================= -->
+
+        <section id="create-note-section" class="section-card">
+
+            <h2>Create Note</h2>
+            <p class="method-label post">POST /notes/</p>
+
+            <form id="create-note-form">
+
+                <div class="form-group">
+                    <label for="create-title">Title</label>
+                    <input
+                        type="text"
+                        id="create-title"
+                        name="title"
+                        maxlength="100"
+                        placeholder="Enter note title"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="create-content">Content</label>
+                    <textarea
+                        id="create-content"
+                        name="content"
+                        maxlength="1000"
+                        placeholder="Write your note"
+                        required
+                    ></textarea>
+                </div>
+
+                <button type="submit">Create Note</button>
+
+            </form>
+
+            <div id="create-note-result" class="result-container">
+                <p>Creation result will appear here.</p>
+            </div>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- UPDATE NOTE - PUT -->
+        <!-- ================================= -->
+
+        <section id="update-note-section" class="section-card">
+
+            <h2>Update Note (PUT)</h2>
+            <p class="method-label put">PUT /notes/{note_id}</p>
+
+            <form id="update-note-form">
+
+                <div class="form-group">
+                    <label for="put-note-id">Note ID</label>
+                    <input
+                        type="number"
+                        id="put-note-id"
+                        name="note_id"
+                        min="1"
+                        placeholder="Enter note ID"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="put-title">New Title</label>
+                    <input
+                        type="text"
+                        id="put-title"
+                        name="title"
+                        maxlength="100"
+                        placeholder="Enter complete note title"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="put-content">New Content</label>
+                    <textarea
+                        id="put-content"
+                        name="content"
+                        maxlength="1000"
+                        placeholder="Enter complete note content"
+                        required
+                    ></textarea>
+                </div>
+
+                <button type="submit">Replace Note</button>
+
+            </form>
+
+            <div id="update-note-result" class="result-container">
+                <p>Update result will appear here.</p>
+            </div>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- PARTIAL UPDATE - PATCH -->
+        <!-- ================================= -->
+
+        <section id="patch-note-section" class="section-card">
+
+            <h2>Partial Update Note (PATCH)</h2>
+            <p class="method-label patch">PATCH /notes/{note_id}</p>
+
+            <form id="patch-note-form">
+
+                <div class="form-group">
+                    <label for="patch-note-id">Note ID</label>
+                    <input
+                        type="number"
+                        id="patch-note-id"
+                        name="note_id"
+                        min="1"
+                        placeholder="Enter note ID"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="patch-title">New Title (Optional)</label>
+                    <input
+                        type="text"
+                        id="patch-title"
+                        name="title"
+                        maxlength="100"
+                        placeholder="Leave blank to keep existing title"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="patch-content">New Content (Optional)</label>
+                    <textarea
+                        id="patch-content"
+                        name="content"
+                        maxlength="1000"
+                        placeholder="Leave blank to keep existing content"
+                    ></textarea>
+                </div>
+
+                <button type="submit">Update Selected Fields</button>
+
+            </form>
+
+            <div id="patch-note-result" class="result-container">
+                <p>Partial update result will appear here.</p>
+            </div>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- DELETE NOTE -->
+        <!-- ================================= -->
+
+        <section id="delete-note-section" class="section-card">
+
+            <h2>Delete Note</h2>
+            <p class="method-label delete">DELETE /notes/{note_id}</p>
+
+            <form id="delete-note-form">
+
+                <div class="form-group">
+                    <label for="delete-note-id">Note ID</label>
+                    <input
+                        type="number"
+                        id="delete-note-id"
+                        name="note_id"
+                        min="1"
+                        placeholder="Enter note ID"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="danger-button">
+                    Delete Note
+                </button>
+
+            </form>
+
+            <div id="delete-note-result" class="result-container">
+                <p>Deletion result will appear here.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+        <p>Notes Manager | FastAPI Backend Learning Project</p>
+    </footer>
+
+
+    <!-- JavaScript modules -->
+    <script type="module" src="js/ui.js"></script>
+
+</body>
+</html>

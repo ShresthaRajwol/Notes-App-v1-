@@ -1,13 +1,13 @@
 from fastapi import APIRouter, HTTPException, Depends,Query
-
-from app.schemas import NoteCreate, NoteResponse,NoteUpdate
+from app.schemas import NoteCreate, NoteResponse, NoteUpdate, NotePatch
 
 from app.services.notes_service import (
     create_note,
     get_notes,
     get_note,
     delete_note as delete_note_service,
-    update_note as update_note_service
+    update_note as update_note_service,
+    patch_note as patch_note_service
 )
 
 from app.auth import get_current_user
@@ -73,12 +73,36 @@ def update_note(note_id:int,
      owner = current_user["username"]
      updated_note=update_note_service(note_id,note.model_dump(),owner)
 
-     if not updated_note:
+     if updated_note is None:
           raise HTTPException(
                status_code=404,
                detail="Note not found"
           )
      return updated_note
+
+@router.patch("/{note_id}", response_model=NoteResponse)
+def patch_existing_note(
+    note_id: int,
+    note: NotePatch,
+    current_user: dict = Depends(get_current_user)
+):
+    owner = current_user["username"]
+
+    update_data = note.model_dump(exclude_unset=True)
+
+    updated_note = patch_note_service(
+        note_id,
+        update_data,
+        owner
+    )
+
+    if updated_note is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Note not found"
+        )
+
+    return updated_note
      
     
 

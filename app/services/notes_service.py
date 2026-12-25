@@ -73,3 +73,17 @@ def update_note(note_id: int, update_data: dict, owner: str):
     updated_note= update_note_by_id(note_id,update_data)
 
     return updated_note
+
+
+def patch_note(note_id: int, update_data: dict, owner: str):
+    note = get_note_by_id(note_id)
+
+    if note is None:
+        return None
+
+    if note.get("owner") != owner:
+        return None
+
+    updated_note = update_note_by_id(note_id, update_data)
+
+    return updated_note
